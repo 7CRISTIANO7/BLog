@@ -32,10 +32,10 @@ if env_file.exists():
 SECRET_KEY = env('SECRET_KEY', default='django-insecure-!l4#wqur-btw21vsoz+#%+p=7x%y20&dxd7dfvs#ay4%zfbyz9')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = env.bool('DEBUG', default=True)
+DEBUG = env.bool('DEBUG', default=False)
 
 # ALLOWED_HOSTS can be set as a comma-separated list in .env, e.g. ALLOWED_HOSTS=localhost,example.com
-ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=[])
+ALLOWED_HOSTS = ['emirINAI.pythonanywhere.com', '127.0.0.1']
 
 
 # Application definition
@@ -125,7 +125,14 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
+import os # Если еще не импортировано
+
+    # ... (другие настройки) ...
+
+STATIC_URL = '/static/'
+    # Указывает, куда Django будет собирать статику при collectstatic
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+
 
 # Feature flags
 # Включает Raptor mini (Preview) глобально для всех клиентов
@@ -136,3 +143,5 @@ RAPTOR_MINI_MESSAGE = env('RAPTOR_MINI_MESSAGE', default="Raptor mini (Preview) 
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
