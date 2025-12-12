@@ -1,0 +1,13 @@
+# Requirements for the Blog project
+# Install with: python -m pip install -r requirements.txt
+
+# Use latest Django 4.2.x compatible with Python 3.9
+Django>=4.2,<5
+asgiref==3.10.0
+sqlparse==0.5.3
+tzdata==2025.2
+# Optional / common extras for deployment or DBs
+gunicorn==21.2.0
+whitenoise==6.5.0
+django-environ==0.10.0
+psycopg2-binary==2.9.6
